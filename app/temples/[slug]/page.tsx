@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import TempleOutings from "@/components/TempleOutings";
 import TempleDetailsView from "@/components/TempleDetailsView";
 import { getTempleImage } from "@/lib/temple-image";
 import { getAllTemples, getTempleBySlug } from "@/lib/temples-db";
@@ -85,6 +86,7 @@ export default async function TempleDetails({
       image={image}
       mapSrc={mapSrc}
       directions={directions}
+      outings={<TempleOutings temple={temple} />}
     />
   );
 }

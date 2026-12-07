@@ -1522,11 +1522,13 @@ export default function TempleDetailsView({
     image,
     mapSrc,
     directions,
+    outings,
 }: {
     temple: Temple;
     image?: string;
     mapSrc: string;
     directions: string;
+    outings: React.ReactNode;
 }) {
     const { t, lang } = useLanguage();
 
@@ -1629,6 +1631,10 @@ export default function TempleDetailsView({
 
                     <TempleStory slug={temple.slug} story={temple.story} note={temple.note} />
 
+                    <a href="#after-darshan" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-saffron underline-offset-4 hover:underline">
+                        <MapPin aria-hidden="true" className="size-4" /> Explore after darshan
+                    </a>
+
                     <h2 id="bhajan-aarti" className="mb-3 mt-10 flex scroll-mt-28 items-center gap-2 font-heading text-2xl font-semibold">
                         <Music className="h-6 w-6 text-saffron" /> Bhajan & Aarti
                     </h2>
@@ -1653,6 +1659,7 @@ export default function TempleDetailsView({
                     >
                         <Navigation className="h-4 w-4" /> {t("get_directions")}
                     </a>
+                    {outings}
                 </div>
 
                 <aside className="space-y-6">
