@@ -5,41 +5,41 @@
 :root {
   color-scheme: light;
 
-  /* Premium Yatrik Light Theme */
-  --background: #fbf6ed;
-  --foreground: #342316;
+  /* Darshan Dham Light Theme */
+  --background: #fbf2df;
+  --foreground: #30231b;
 
-  --color-saffron: #d98a36;
-  --color-saffron-dark: #b96b25;
-  --color-saffron-light: #f3dfc3;
-  --color-cream: #fffaf2;
-  --color-navy: #172b3d;
-  --color-brown: #65452f;
+  --color-saffron: #b65208;
+  --color-saffron-dark: #8e3d05;
+  --color-saffron-light: #f5e2be;
+  --color-cream: #fff8e8;
+  --color-navy: #19243a;
+  --color-brown: #75471f;
 
-  --surface: #fffdf8;
-  --surface-soft: #f5ecdf;
-  --border: #e9d9c3;
-  --muted: #806d5b;
+  --surface: #fffbf3;
+  --surface-soft: #f9ecd0;
+  --border: #e9d4b2;
+  --muted: #6e594a;
 }
 
 .dark {
   color-scheme: dark;
 
-  /* Premium Yatrik Dark Theme */
-  --background: #111d2b;
-  --foreground: #f5ead8;
+  /* Darshan Dham Dark Theme */
+  --background: #050e20;
+  --foreground: #fff6e9;
 
-  --color-saffron: #eab46b;
-  --color-saffron-dark: #cf9148;
-  --color-saffron-light: #493a2b;
-  --color-cream: #192839;
-  --color-navy: #0c1724;
-  --color-brown: #e0c6a4;
+  --color-saffron: #ffc45a;
+  --color-saffron-dark: #e9a323;
+  --color-saffron-light: #263854;
+  --color-cream: #101e36;
+  --color-navy: #050c1a;
+  --color-brown: #e1cda9;
 
-  --surface: #1b2b3c;
-  --surface-soft: #223448;
-  --border: #35485a;
-  --muted: #b8aa96;
+  --surface: #101f37;
+  --surface-soft: #172942;
+  --border: #3d4b62;
+  --muted: #bdc9dc;
 }
 
 
@@ -159,7 +159,7 @@ body {
 /* ---------- Aesthetic polish ---------- */
 html { scroll-behavior: smooth; }
 
-::selection { background: var(--color-saffron); color: #fff; }
+::selection { background: var(--color-saffron); color: var(--background); }
 
 :focus-visible {
   outline: 2px solid var(--color-saffron);
@@ -170,7 +170,7 @@ html { scroll-behavior: smooth; }
 /* halka garam roshni (sirf light mode) */
 body {
   background-image:
-    radial-gradient(900px 420px at 50% -120px, rgba(217, 138, 54, 0.10), transparent 70%);
+    radial-gradient(900px 420px at 50% -120px, rgba(228, 136, 36, 0.12), transparent 70%);
   background-repeat: no-repeat;
 }
 .dark body { background-image: none; }
@@ -204,6 +204,10 @@ body {
   html { scroll-behavior: auto; }
 }
 
+
+.dark .bg-saffron.text-white {
+  color: var(--background);
+}
 
 /* ====================================================================== */
 /*  DD-CALENDAR: animations (phool barsaat, mala, meditation, popup)       */
@@ -342,4 +346,261 @@ body {
   .dd-glow, .dd-twinkle, .dd-riser, .dd-tap-ring, .dd-breath, .dd-ripple, .dd-modal-in {
     animation: none !important;
   }
+}
+/* Darshan Dham homepage and calendar */
+.mandir-home {
+  background: linear-gradient(180deg, var(--background), var(--surface) 60rem, var(--background));
+}
+
+.mandir-topbar {
+  display: none;
+  align-items: center;
+  gap: 1.25rem;
+  padding: .35rem max(1.5rem, calc((100% - 1400px) / 2));
+  background: var(--color-navy);
+  color: #fff5e1;
+  font-size: .8rem;
+}
+.mandir-topbar span:first-child { color: #ffd483; }
+.mandir-topbar a:hover { text-decoration: underline; }
+.mandir-header nav > a:first-child p:first-child { color: var(--color-saffron-dark); }
+.mandir-nav-link { display: inline-block; padding: .45rem .55rem; border-radius: 999px; }
+.mandir-nav-active { color: var(--background); background: var(--color-saffron); }
+.mandir-nav-active:hover { color: var(--background); }
+
+.mandir-hero {
+  position: relative;
+  background: linear-gradient(90deg, #ffe9c3 7%, #ffe9c3f5 30%, #ffcb8480 57%, #ffbc4a14 100%),
+    url("/images/temples/akshardham-delhi.jpg") right 40% / 68% auto no-repeat, #ffdfa9;
+  color: #39241c;
+}
+.dark .mandir-hero {
+  background: linear-gradient(90deg, #030c20 7%, #071633f5 33%, #102d5d77 62%, #08162c38),
+    url("/images/temples/somnath-temple.jpg") right 42% / 68% auto no-repeat, #07122a;
+  color: #fff6e5;
+}
+
+.mandir-hero-content {
+  position: relative;
+  max-width: 82rem;
+  min-height: 22rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 7vw, 7rem) 4.5rem;
+}
+.mandir-hero h1 {
+  margin-bottom: .65rem;
+  color: var(--color-saffron-dark);
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.1;
+}
+.dark .mandir-hero h1 { color: #ffcc74; }
+.mandir-invocation {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .65rem;
+  color: var(--color-saffron-dark);
+  font: italic 1.1rem var(--font-playfair), Georgia, serif;
+}
+.mandir-invocation::before, .mandir-invocation::after {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+.mandir-button {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 2.65rem;
+  padding: .5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a74704, #bd5a0b);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mandir-button:hover { filter: brightness(1.12); }
+.dark .mandir-button { background: linear-gradient(135deg, #ffe0a1, #eca325); color: #161009; }
+.mandir-button-outline, .dark .mandir-button-outline {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+.mandir-hero-search { position: relative; z-index: 2; }
+.mandir-hero-search summary { list-style: none; }
+.mandir-hero-search summary::-webkit-details-marker { display: none; }
+.mandir-hero-search form { position: absolute; left: 0; width: min(16rem, calc(100vw - 2.5rem)); }
+
+.mandir-shortcuts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 82rem;
+  margin: -2rem auto 0;
+  padding: .6rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: linear-gradient(130deg, var(--surface), var(--surface-soft));
+  box-shadow: 0 6px 20px #16100a14;
+}
+.mandir-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 3.1rem;
+  padding: .4rem .65rem;
+  font-size: .83rem;
+  line-height: 1.35;
+}
+.mandir-shortcuts a + a { border-inline-start: 1px solid var(--border); }
+.mandir-shortcuts svg { color: var(--color-saffron); flex-shrink: 0; }
+.mandir-shortcuts small { display: block; color: var(--muted); }
+.mandir-shortcuts a:hover { color: var(--color-saffron-dark); }
+
+.mandir-temples, .mandir-features { max-width: 96rem; margin-inline: auto; padding-inline: clamp(.9rem, 2vw, 1.6rem); }
+.mandir-temples { padding-block: 1.35rem; }
+.mandir-temples > div:first-child { flex-wrap: wrap; margin-bottom: .8rem; }
+.mandir-temples > div:first-child > a { border: 1px solid currentColor; border-radius: 999px; padding: .45rem .85rem; }
+.mandir-temples h2 { color: var(--color-saffron-dark); }
+.mandir-temple-card { position: relative; isolation: isolate; }
+.mandir-temple-card > :first-child { height: clamp(10rem, 12vw, 13rem); }
+.mandir-temple-card .temple-card-details {
+  position: absolute;
+  inset: auto 0 0;
+  gap: .1rem;
+  padding: 1.65rem 3rem .6rem .7rem;
+  background: linear-gradient(transparent, #070c16eb 52%, #070c16);
+  pointer-events: none;
+}
+.mandir-temple-card .temple-card-details h3, .mandir-temple-card .temple-card-details p { color: #fff9ed; }
+.mandir-temple-card .temple-card-details h3 { font-family: var(--font-playfair), Georgia, serif; line-height: 1.25; }
+.mandir-temple-card .temple-card-details h3 svg { color: #ffbd53; }
+.mandir-temple-card .temple-card-hours { display: none; }
+.mandir-temple-card .temple-card-details a {
+  position: absolute;
+  right: .65rem;
+  bottom: .58rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-color: #fff6e1;
+  border-radius: 50%;
+  color: #fff;
+  pointer-events: auto;
+}
+
+.mandir-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; padding-bottom: 1.15rem; }
+.mandir-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-height: 10.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  background: linear-gradient(90deg, var(--surface-soft) 52%, transparent),
+    var(--feature-art) center right / cover no-repeat;
+}
+.mandir-feature-calendar { --feature-art: url("/festivals/diwali.jpg"); }
+.mandir-feature-bhajan {
+  --feature-art: url("/festivals/krishna.jpg");
+  background: linear-gradient(90deg, #09162d 45%, #09162d8a 75%, transparent),
+    var(--feature-art) center right / cover no-repeat;
+  color: #fff6e5;
+}
+.mandir-feature-meditation { --feature-art: url("/images/hero/hero4.jpg"); }
+.dark .mandir-feature {
+  background: linear-gradient(90deg, #071228 42%, #08152b70 74%, #07122824),
+    var(--feature-art) center right / cover no-repeat;
+}
+.mandir-feature h2 { display: flex; gap: .5rem; align-items: center; font: 700 1.3rem var(--font-playfair), Georgia, serif; }
+.mandir-feature h2 svg, .dark .mandir-feature h2 { color: var(--color-saffron); }
+.mandir-feature-bhajan h2 svg { color: #ffc45a; }
+.mandir-feature p { font-size: .82rem; margin-block: .3rem .85rem; }
+.mandir-feature .mandir-button { margin-top: auto; }
+.mandir-devotion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem 2rem;
+  padding: 1rem;
+  color: #ffcf78;
+  background: linear-gradient(90deg, #14243a45, #060d20 62%), url("/images/hero/hero4.jpg") left 49% / cover;
+}
+.mandir-devotion p { font: italic 700 clamp(1.2rem, 2.5vw, 1.9rem) var(--font-playfair), Georgia, serif; }
+footer.bg-navy .text-saffron { color: #ffc45a; }
+
+.mandir-calendar-hero > div:first-child > div { display: none; }
+.mandir-calendar-hero > div:first-child::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, #fff1db 7%, #fff1dbef 34%, #ffedca6b 66%, transparent);
+}
+.dark .mandir-calendar-hero > div:first-child::after {
+  background: linear-gradient(90deg, #071126 7%, #071126ed 35%, #12274775 68%, #030d2442);
+}
+.mandir-calendar-hero > div:nth-child(2) > div { color: #412510; }
+.mandir-calendar-hero h1 { color: #532a10; }
+.mandir-calendar-hero h1 + p { color: inherit; }
+.mandir-calendar-hero h1 + p + p,
+.mandir-calendar-hero > div:nth-child(2) > div > p:first-child { color: var(--color-saffron-dark); }
+.dark .mandir-calendar-hero > div:nth-child(2) > div { color: #fff6e9; }
+.dark .mandir-calendar-hero h1 { color: #ffcf82; }
+.mandir-calendar-hero button { background-color: var(--surface); color: var(--foreground); border-color: var(--border); }
+.mandir-calendar-hero button[class*="bg-gradient"] { color: #241407; }
+
+@media (min-width: 64rem) {
+  .mandir-topbar { display: flex; }
+}
+@media (min-width: 80rem) {
+  .mandir-calendar-nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 11rem;
+    overflow-y: auto;
+    border: 0;
+    border-right: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface), var(--surface-soft));
+  }
+  .mandir-calendar-nav .mandir-topbar { display: none; }
+  .mandir-calendar-nav nav { flex-direction: column; align-items: stretch; gap: 1.2rem; padding: 1rem .65rem; }
+  .mandir-calendar-nav nav > a:first-child { flex-direction: column; text-align: center; }
+  .mandir-calendar-nav nav > a:first-child p:first-child { font-size: .98rem; }
+  .mandir-calendar-nav nav > ul { flex-direction: column; align-items: stretch; gap: .35rem; }
+  .mandir-calendar-nav .mandir-nav-link { display: block; padding: .5rem .7rem; }
+  .mandir-calendar-nav nav > div { flex-wrap: wrap; justify-content: center; gap: .45rem; }
+  .mandir-calendar-nav nav > div > form, .mandir-calendar-nav nav > div > a[href="/temples"] { display: none; }
+  .mandir-calendar-nav ~ :is(.flex-1, footer) { margin-inline-start: 11rem; }
+}
+@media (max-width: 85rem) {
+  .mandir-shortcuts { margin-inline: 1.25rem; }
+}
+@media (max-width: 52rem) {
+  .mandir-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mandir-shortcuts a + a { border-inline-start: 0; }
+  .mandir-shortcuts a { justify-content: start; }
+  .mandir-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .mandir-hero, .dark .mandir-hero { background-size: cover; }
+  .mandir-temple-card > :first-child { height: 12.5rem; }
+  .mandir-hero-content { min-height: 19rem; }
+  .mandir-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: .75rem; }
+  .mandir-shortcuts a { font-size: .75rem; padding-inline: .3rem; }
+  .mandir-shortcuts svg { width: 1.15rem; }
+  .mandir-features { grid-template-columns: 1fr; }
+  .mandir-hero-search form { left: auto; right: 0; }
+}
+@media (max-width: 25rem) {
+  .mandir-hero-search form { position: static; }
+  .mandir-header nav > a:first-child p:first-child { font-size: .85rem; }
 }

@@ -50,30 +50,21 @@ function fromRow(r: Row): TempleFull {
     };
 }
 
-// Safety: database na chale to purani files se kaam chalao
-function fromFiles(): TempleFull[] {
-    return fileTemples.map((t) => ({ ...t, ...(templeExtras[t.slug] ?? {}) }));
-}
-
-
+const localTemples: TempleFull[] = fileTemples.map((temple) => ({
+    ...temple,
+    ...templeExtras[temple.slug],
+}));
 
 export const getAllTemples = cache(async (): Promise<TempleFull[]> => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-    // Local file se shuru karo
-    const merged = new Map<string, TempleFull>(
-        fromFiles().map((temple) => [temple.slug, temple])
-    );
-
-    // Supabase configured nahi hai to local data return karo
-    if (!url || !key) {
-        return Array.from(merged.values());
-    }
+    if (!url || !key) return localTemples;
 
     try {
         const supabase = createClient(url, key, {
             auth: { persistSession: false },
+            db: { retry: false },
         });
 
         const { data, error } = await supabase
@@ -81,30 +72,17 @@ export const getAllTemples = cache(async (): Promise<TempleFull[]> => {
             .select("*")
             .eq("published", true)
             .order("sort_order", { ascending: true })
-            .order("name", { ascending: true });
+            .order("name", { ascending: true })
+            .abortSignal(AbortSignal.timeout(1200));
 
         if (error) {
-            console.error("Supabase error, local temples use ho rahe hain:", error.message);
-            return Array.from(merged.values());
+            console.warn("Could not load the published temple directory. Using local temple data:", error.message);
         }
 
-        // Supabase ka data bhi add karo.
-        // Same slug hua to Supabase ka updated record use hoga.
-        if (data && data.length > 0) merged.clear();
-
-        // Supabase ka data bhi add karo.
-        // Same slug hua to Supabase ka updated record use hoga.
-        for (const row of (data ?? []) as Row[]) {
-            merged.set(row.slug, fromRow(row));
-        }
-
-        return Array.from(merged.values());
-
-
-        return Array.from(merged.values());
+        return data?.length ? (data as Row[]).map(fromRow) : localTemples;
     } catch (error) {
-        console.error("Supabase error:", error);
-        return Array.from(merged.values());
+        console.warn("Could not load the published temple directory. Using local temple data:", error);
+        return localTemples;
     }
 });
 

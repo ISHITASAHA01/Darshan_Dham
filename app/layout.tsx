@@ -75,21 +75,20 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${poppins.variable} font-sans antialiased`}
       >
-        <PageLoader>
-          {/* <ClearGoogleTranslate /> */}
-          <GoogleTranslate />
+        {/* <ClearGoogleTranslate /> */}
+        <PageLoader />
+        <GoogleTranslate />
 
-          {/* phoolon ki barsaat: site khulte hi, aur har button / menu click par */}
-          <FlowerRain />
+        {/* phoolon ki barsaat: site khulte hi, aur har button / menu click par */}
+        <FlowerRain />
 
-          <LanguageProvider>
-            <div className="flex min-h-screen flex-col">
-              <Navbar />
-              <div className="flex-1">{children}</div>
-              <Footer />
-            </div>
-          </LanguageProvider>
-        </PageLoader>
+        <LanguageProvider>
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </div>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -17,8 +17,8 @@ import SafeImage from "@/components/SafeImage";
 /*  1. IMAGES — apni images ke naam yahin badlo (public/ folder ke andar) */
 /* ------------------------------------------------------------------ */
 const IMG = {
-    heroLight: "/images/hero/hero4.jpg",   // Pushkar sunset (light mode)
-    heroDark: "/images/hero/hero3.jpg",    // Golden Temple at night (dark mode)
+    heroLight: "/images/temples/akshardham-delhi.jpg",
+    heroDark: "/images/temples/somnath-temple.jpg",
     shivaLight: "/images/calendar/deities/shiva.png",
     shivaDark: "/images/calendar/deities/shiva-dark.png",
     // Daily Panchang ke upar ki asli photo (sunrise / sunset jaisi). Badalni ho to sirf naam badlo.
@@ -100,7 +100,7 @@ const prettyDate = (iso: string) =>
 /* ------------------------------ styles ------------------------------- */
 const card =
     "rounded-3xl border border-amber-200/70 bg-white/80 shadow-[0_8px_30px_rgba(180,110,30,0.10)] backdrop-blur " +
-    "dark:border-amber-400/20 dark:bg-[#1b2b3c]/80 dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]";
+    "dark:border-amber-400/20 dark:bg-[#101f37]/90 dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]";
 const muted = "text-[#7a6650] dark:text-[#b9ad9a]";
 const accent = "text-[#c9761a] dark:text-[#f3b552]";
 
@@ -232,12 +232,12 @@ export default function CalendarPage() {
             ];
 
     return (
-        <main className="dd-page relative min-h-screen bg-gradient-to-b from-[#fffaf1] via-[#fff4e3] to-[#fdebd3] text-[#2b1b0e] transition-colors duration-300 dark:from-[#0f1c2a] dark:via-[#111d2b] dark:to-[#132334] dark:text-[#f5ead8]">
+        <main className="dd-page mandir-calendar relative min-h-screen bg-gradient-to-b from-[#fffaf1] via-[#fff4e3] to-[#fdebd3] text-[#2b1b0e] transition-colors duration-300 dark:from-[#050e20] dark:via-[#09162b] dark:to-[#101e36] dark:text-[#f5ead8]">
 
             <div className="mx-auto max-w-[1400px] space-y-4 px-3 py-4 sm:space-y-5 sm:px-6 sm:py-6">
 
                 {/* ============ HERO ============ */}
-                <section className="relative isolate overflow-hidden rounded-[1.5rem] shadow-xl sm:rounded-[2rem]">
+                <section className="mandir-calendar-hero relative isolate overflow-hidden rounded-[1.5rem] shadow-xl sm:rounded-[2rem]">
                     <div className="absolute inset-0 -z-10">
                         <SafeImage src={IMG.heroLight} alt="Sacred temple at sunset" fill priority sizes="100vw"
                             className="object-cover dark:hidden" />
@@ -247,7 +247,7 @@ export default function CalendarPage() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                     </div>
 
-                    <div className="px-5 py-10 sm:px-10 sm:py-20 lg:px-14">
+                    <div className="px-5 py-8 sm:px-10 sm:py-9 lg:px-12">
                         <div className="max-w-xl text-white">
                             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#f3c477] sm:text-xs">
                                 Darshan Dham · Sanatan Calendar
@@ -281,7 +281,7 @@ export default function CalendarPage() {
                         <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
                             className={`shrink-0 snap-start rounded-full px-5 py-2.5 text-sm font-bold transition ${tab === t.id
                                 ? "bg-gradient-to-r from-[#e8a23a] to-[#d68b2e] text-white shadow-md"
-                                : "border border-amber-200/70 bg-white/80 hover:border-amber-500 dark:border-amber-400/20 dark:bg-[#1b2b3c]/80"}`}>
+                                : "border border-amber-200/70 bg-white/80 hover:border-amber-500 dark:border-amber-400/20 dark:bg-[#101f37]/90"}`}>
                             {t.label}
                         </button>
                     ))}
@@ -299,7 +299,7 @@ export default function CalendarPage() {
                 {tab === "panchang" && (
                     <>
                         {/* ============ CALENDAR + TODAY'S PANCHANG ============ */}
-                        <section className="grid gap-5 xl:grid-cols-[1fr_1.05fr]">
+                        <section className="grid gap-5 lg:grid-cols-[1fr_1.05fr]">
 
                             {/* Calendar */}
                             <div className={`${card} p-4 sm:p-6`}>
@@ -420,7 +420,7 @@ export default function CalendarPage() {
                         </section>
 
                         {/* ============ UPCOMING FESTIVALS + FESTIVAL OF THE MONTH ============ */}
-                        <section className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
+                        <section className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
                             <div className={`${card} p-4 sm:p-5`}>
                                 <div className="flex items-center justify-between">
                                     <h2 className="flex items-center gap-2 font-heading text-lg font-bold"><span>🌸</span>Upcoming Festivals</h2>

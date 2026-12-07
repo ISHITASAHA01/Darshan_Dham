@@ -9,6 +9,7 @@ import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 const links = [
   { key: "nav_home", href: "/" },
   { key: "nav_temples", href: "/temples" },
@@ -29,27 +30,14 @@ export default function Navbar() {
 
 
   useEffect(() => {
-    let mounted = true;
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return;
 
-    async function checkUser() {
-      const { createSupabaseBrowserClient } = await import("@/lib/supabase/client");
-      const supabase = createSupabaseBrowserClient();
+    const supabase = createSupabaseBrowserClient();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
+      setIsLoggedIn(Boolean(session?.user));
+    });
 
-      const { data: { user } } = await supabase.auth.getUser();
-
-      if (mounted) setIsLoggedIn(!!user);
-
-      supabase.auth.onAuthStateChange(
-        (_event: AuthChangeEvent, session: Session | null) => {
-          if (mounted) setIsLoggedIn(!!session?.user);
-        });
-    }
-
-    checkUser();
-
-    return () => {
-      mounted = false;
-    };
+    return () => subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
@@ -67,8 +55,14 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-saffron-light bg-background/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className={`mandir-header ${pathname === "/calendar" ? "mandir-calendar-nav" : ""} sticky top-0 z-50 border-b border-saffron-light bg-background/95 backdrop-blur`}>
+      <div className="mandir-topbar">
+        <span lang="hi">🪔 ॐ नमः शिवाय</span>
+        <span>India</span>
+        <Link href="/favorites" className="ml-auto">{t("nav_favorites")}</Link>
+        <Link href={isLoggedIn ? "/account" : "/login"}>{isLoggedIn ? "My account" : "Login / Signup"}</Link>
+      </div>
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <Image
@@ -89,7 +83,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-5 xl:gap-6 lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex 2xl:gap-2">
           {links.map((link) => {
             const active =
               link.href === "/"
@@ -100,8 +94,8 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`whitespace-nowrap pb-1 text-sm font-medium transition-colors hover:text-saffron ${active
-                    ? "border-b-2 border-saffron text-saffron"
+                  className={`mandir-nav-link whitespace-nowrap text-sm font-medium transition-colors hover:text-saffron ${active
+                    ? "mandir-nav-active"
                     : "text-foreground"
                     }`}
                 >
@@ -133,7 +127,7 @@ export default function Navbar() {
           </form>
 
           {/* Search icon: chhoti screen par poora search box nahi */}
-          <Link href="/temples" aria-label="Search temples" title="Search temples" className="hidden items-center justify-center rounded-full border border-saffron-light p-2 text-foreground transition hover:bg-saffron-light lg:flex xl:hidden">
+          <Link href="/temples" aria-label="Search temples" title="Search temples" className="hidden items-center justify-center rounded-full border border-saffron-light p-2 text-foreground transition hover:bg-saffron-light min-[1150px]:flex xl:hidden">
             <Search className="h-4 w-4" />
           </Link>
 
@@ -170,7 +164,7 @@ export default function Navbar() {
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
-            className="lg:hidden"
+            className="xl:hidden"
           >
             {open ? (
               <X className="h-6 w-6 text-foreground" />
@@ -183,7 +177,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-saffron-light bg-background px-4 pb-5 pt-3 lg:hidden">
+        <div className="border-t border-saffron-light bg-background px-4 pb-5 pt-3 xl:hidden">
           {/* Mobile search */}
           <form
             action="/temples"
