@@ -1629,7 +1629,7 @@ export default function TempleDetailsView({
 
                     <TempleStory slug={temple.slug} story={temple.story} note={temple.note} />
 
-                    <h2 className="mb-3 mt-10 flex items-center gap-2 font-heading text-2xl font-semibold">
+                    <h2 id="bhajan-aarti" className="mb-3 mt-10 flex scroll-mt-28 items-center gap-2 font-heading text-2xl font-semibold">
                         <Music className="h-6 w-6 text-saffron" /> Bhajan & Aarti
                     </h2>
                     <BhajanSection tracks={tracks} />

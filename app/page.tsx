@@ -1,58 +1,71 @@
+import Link from "next/link";
+import { ArrowRight, CalendarDays, Landmark, MapPin, Music, Flower2 } from "lucide-react";
 import BrowseByState from "@/components/BrowseByState";
 import Hero from "@/components/Hero";
 import PopularTemples from "@/components/PopularTemples";
 import { getAllTemples, getStates } from "@/lib/temples-db";
 import {
   TodayPanchangStrip,
-  StatsBar,
   TodayMantra,
   FestivalCountdown,
   DigitalMala,
   MeditationTimer,
 } from "@/components/home/HomeExtras";
-import { INDIAN_STATES } from "@/lib/indian-states";
-import { FESTIVALS } from "@/lib/festivals";
 
 export const revalidate = 60;
 
+const features = [
+  { title: "Hindu Calendar", description: "Daily Panchang and upcoming festivals", action: "View calendar", href: "/calendar", icon: CalendarDays, style: "calendar" },
+  { title: "Bhajan & Aarti", description: "Devotional songs and lyrics", action: "Explore bhajans", href: "/temples/krishna-janmabhoomi-mathura#bhajan-aarti", icon: Music, style: "bhajan" },
+  { title: "Meditation", description: "A guided timer for your daily practice", action: "Start meditation", href: "#meditation", icon: Flower2, style: "meditation" },
+];
+
 export default async function Home() {
-  const states = await getStates();
-  const temples = await getAllTemples();
-  const pujaCount = temples.reduce((n, t) => n + (t.pujas?.length ?? 0), 0);
+  const [states, temples] = await Promise.all([getStates(), getAllTemples()]);
+  const shortcuts = [
+    { href: "/temples", icon: Landmark, label: `${temples.length} Temples`, detail: "Across India" },
+    { href: "/states", icon: MapPin, label: `${states.length} States & UTs`, detail: "Browse by state" },
+    ...features.map(({ href, icon, title, description }) => ({ href, icon, label: title, detail: description })),
+  ];
 
   return (
-    <main>
+    <main className="mandir-home">
       <Hero states={states} />
-
-      {/* Hero ke upar halka tairta hua "Aaj ka Panchang" card */}
-      <div className="relative z-20 mx-auto -mt-12 max-w-7xl px-4 sm:px-6">
-        <TodayPanchangStrip />
-      </div>
-
-      <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
-        <StatsBar
-          items={[
-            { label: "Temples", value: temples.length },
-            { label: "States", value: INDIAN_STATES.length },
-            { label: "Aarti and pujas", value: pujaCount },
-            { label: "Festivals", value: FESTIVALS.length },
-          ]}
-        />
-        <TodayMantra />
-      </div>
-
-      <div className="section-ornament" aria-hidden="true">ॐ</div>
+      <nav aria-label="Explore Darshan Dham" className="mandir-shortcuts">
+        {shortcuts.map(({ href, icon: Icon, label, detail }) => (
+          <Link href={href} key={href}>
+            <Icon size={27} aria-hidden="true" />
+            <span><strong>{label}</strong><small>{detail}</small></span>
+          </Link>
+        ))}
+      </nav>
 
       <PopularTemples />
 
+      <div className="mandir-features">
+        {features.map(({ title, description, action, href, icon: Icon, style }) => (
+          <article className={`mandir-feature mandir-feature-${style}`} key={title}>
+            <h2><Icon aria-hidden="true" /> {title}</h2>
+            <p>{description}</p>
+            <Link href={href} className="mandir-button">{action} <ArrowRight size={16} aria-hidden="true" /></Link>
+          </article>
+        ))}
+      </div>
+
+      <div className="mandir-devotion">
+        <p lang="hi">॥ भक्ति ही शक्ति है ॥</p>
+        <Link href="/about" className="mandir-button mandir-button-outline">About Darshan Dham <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6">
+        <TodayPanchangStrip />
+        <TodayMantra />
+      </div>
       <BrowseByState states={states} />
-
-      <div className="section-ornament" aria-hidden="true">ॐ</div>
-
-      <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6">
         <FestivalCountdown />
         <DigitalMala />
-        <MeditationTimer />
+        <div id="meditation" className="scroll-mt-28"><MeditationTimer /></div>
       </div>
     </main>
   );

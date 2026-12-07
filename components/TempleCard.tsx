@@ -14,7 +14,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { locName, locDeity, locState, locTimings } from "@/i18n/localize";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-export default function TempleCard({ temple }: { temple: Temple }) {
+export default function TempleCard({ temple, featured = false }: { temple: Temple; featured?: boolean }) {
     const { t, lang } = useLanguage();
     const router = useRouter();
 
@@ -27,6 +27,7 @@ export default function TempleCard({ temple }: { temple: Temple }) {
 
     // Check login status and existing favorite
     useEffect(() => {
+        if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return;
         let active = true;
 
 
@@ -124,7 +125,7 @@ export default function TempleCard({ temple }: { temple: Temple }) {
     };
 
     return (
-        <div className="flex flex-col overflow-hidden rounded-xl border border-saffron-light bg-[var(--surface)] shadow-sm transition hover:shadow-lg">
+        <div className={`${featured ? "mandir-temple-card" : ""} flex flex-col overflow-hidden rounded-xl border border-saffron-light bg-[var(--surface)] shadow-sm transition hover:shadow-lg`}>
             <div className="relative h-40 w-full bg-gradient-to-br from-saffron-light to-saffron/40">
                 <button
                     type="button"
@@ -176,27 +177,28 @@ export default function TempleCard({ temple }: { temple: Temple }) {
                 )}
             </div>
 
-            <div className="flex flex-1 flex-col gap-2 p-4">
+            <div className="temple-card-details flex flex-1 flex-col gap-2 p-4">
                 <h3 className="flex items-start gap-1 font-semibold text-foreground">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-saffron" />
                     {name}
                 </h3>
 
                 <p className="text-xs text-brown">
-                    {locDeity(temple.deity, lang)} •{" "}
+                    {!featured && `${locDeity(temple.deity, lang)} • `}
                     {locState(temple.state, lang)}
                 </p>
 
-                <p className="flex items-start gap-2 text-xs text-brown">
+                <p className="temple-card-hours flex items-start gap-2 text-xs text-brown">
                     <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {locTimings(temple.timings, lang)}
                 </p>
 
                 <Link
                     href={`/temples/${temple.slug}`}
+                    aria-label={`${t("view_details")} – ${name}`}
                     className="mt-auto flex items-center justify-center gap-1 rounded-md border border-saffron py-2 text-sm font-medium text-saffron transition hover:bg-saffron hover:text-white"
                 >
-                    {t("view_details")}{" "}
+                    {!featured && t("view_details")}{" "}
                     <ArrowRight className="h-4 w-4" />
                 </Link>
             </div>

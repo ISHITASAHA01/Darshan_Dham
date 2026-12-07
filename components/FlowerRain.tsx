@@ -62,11 +62,9 @@ export default function FlowerRain() {
         const shower = (n: number) => setPetals((old) => [...old, ...build(n)].slice(-MAX_PETALS));
         const small = () => window.innerWidth < 640;
 
-        // 1. site khulte hi (agar loader dikh raha hai to uske jaane ke baad)
-        let seen = false;
-        try { seen = sessionStorage.getItem("dd-loader-seen") === "1"; } catch { /* ignore */ }
+        // 1. site khulte hi
         const first = enabled.current
-            ? setTimeout(() => shower(small() ? 10 : 16), seen ? 400 : 1600)
+            ? setTimeout(() => shower(small() ? 10 : 16), 3900)
             : undefined;
 
         // 2 + 3. button ya internal link par click
