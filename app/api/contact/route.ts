@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getContactConfig, isContactEmail } from "@/lib/contact-config";
 
 export const runtime = "nodejs";
 
@@ -31,46 +32,38 @@ const esc = (s: string) =>
     );
 
 export async function POST(req: Request) {
-    let body: {
-        name?: string;
-        email?: string;
-        message?: string;
-        website?: string;
-    };
+    let body: unknown;
 
     try {
         body = await req.json();
     } catch {
-        return NextResponse.json(
-            { error: "Invalid request" },
-            { status: 400 }
-        );
+        return NextResponse.json({ error: "Invalid request" }, { status: 400 });
     }
 
-    // Honeypot: bots ke liye
-    if (body.website) {
+    if (!body || typeof body !== "object") {
+        return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+    }
+
+    const { name: sender, email: address, message: content, website } = body as Record<string, unknown>;
+
+    if (typeof website === "string" && website.trim()) {
         return NextResponse.json({ ok: true });
     }
 
-    const name = (body.name ?? "")
-        .trim()
-        .replace(/[\r\n]+/g, " ")
-        .slice(0, 100);
+    const name = typeof sender === "string" ? sender.trim().replace(/[\r\n]+/g, " ").slice(0, 100) : "";
+    const email = typeof address === "string" ? address.trim().slice(0, 150) : "";
+    const message = typeof content === "string" ? content.trim().slice(0, 3000) : "";
 
-    const email = (body.email ?? "").trim().slice(0, 150);
+    if (!name || !message || !isContactEmail(email)) {
+        return NextResponse.json({ error: "Invalid input" }, { status: 400 });
+    }
 
-    const message = (body.message ?? "")
-        .trim()
-        .slice(0, 3000);
+    const { apiKey, recipient, from } = getContactConfig();
 
-    if (
-        !name ||
-        !message ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    ) {
+    if (!apiKey || !recipient) {
         return NextResponse.json(
-            { error: "Invalid input" },
-            { status: 400 }
+            { error: "Online messages are temporarily unavailable" },
+            { status: 503 }
         );
     }
 
@@ -87,26 +80,12 @@ export async function POST(req: Request) {
         );
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const contactTo = process.env.CONTACT_TO;
-
-    if (!apiKey || !contactTo) {
-        console.error(
-            "Contact form: RESEND_API_KEY ya CONTACT_TO missing hai"
-        );
-
-        return NextResponse.json(
-            { error: "Server not configured" },
-            { status: 500 }
-        );
-    }
-
     try {
         const resend = new Resend(apiKey);
 
         const { error } = await resend.emails.send({
-            from: "DARSHAN DHAM Website <onboarding@resend.dev>",
-            to: [contactTo],
+            from,
+            to: [recipient],
             replyTo: email,
             subject: `New message from ${name}`,
             text: `Name: ${name}
@@ -125,7 +104,7 @@ ${message}`,
 
             return NextResponse.json(
                 { error: "Could not send" },
-                { status: 500 }
+                { status: 502 }
             );
         }
 
@@ -135,7 +114,7 @@ ${message}`,
 
         return NextResponse.json(
             { error: "Could not send" },
-            { status: 500 }
+            { status: 502 }
         );
     }
 }

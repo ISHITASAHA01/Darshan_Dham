@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Landmark, MapPin, Music, Flower2 } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, Music, Flower2 } from "lucide-react";
 import BrowseByState from "@/components/BrowseByState";
 import Hero from "@/components/Hero";
 import PopularTemples from "@/components/PopularTemples";
@@ -23,7 +23,7 @@ const features = [
 export default async function Home() {
   const [states, temples] = await Promise.all([getStates(), getAllTemples()]);
   const shortcuts = [
-    { href: "/temples", icon: Landmark, label: `${temples.length} Temples`, detail: "Across India" },
+    { href: "/temples", icon: null, label: `${temples.length} Temples`, detail: "Across India" },
     { href: "/states", icon: MapPin, label: `${states.length} States & UTs`, detail: "Browse by state" },
     ...features.map(({ href, icon, title, description }) => ({ href, icon, label: title, detail: description })),
   ];
@@ -34,7 +34,7 @@ export default async function Home() {
       <nav aria-label="Explore Darshan Dham" className="mandir-shortcuts">
         {shortcuts.map(({ href, icon: Icon, label, detail }) => (
           <Link href={href} key={href}>
-            <Icon size={27} aria-hidden="true" />
+            {Icon ? <Icon size={27} aria-hidden="true" /> : <span aria-hidden="true" className="shrink-0 text-2xl leading-none">🛕</span>}
             <span><strong>{label}</strong><small>{detail}</small></span>
           </Link>
         ))}
